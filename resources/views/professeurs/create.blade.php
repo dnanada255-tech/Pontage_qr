@@ -47,15 +47,19 @@
 
     <h1>Ajouter un professeur</h1>
 
-    <form>
-        <input type="text" placeholder="Nom complet">
+<form method="POST" action="{{ route('professeurs.store') }}">
+    @csrf
 
-        <input type="email" placeholder="Adresse email">
+    <input type="text" name="name"
+           placeholder="Nom complet" required>
 
-        <input type="password" placeholder="Mot de passe">
+    <input type="email" name="email"
+           placeholder="Adresse email" required>
 
-        <button type="submit">Ajouter</button>
-    </form>
+    <input type="password" name="password"
+           placeholder="Mot de passe" required>
 
+    <button type="submit">Ajouter</button>
+</form>
 </body>
 </html>
