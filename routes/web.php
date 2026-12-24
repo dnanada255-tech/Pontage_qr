@@ -5,15 +5,19 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StudentController;
 
+// Page d'accueil
 Route::get('/', function () {
     return redirect('/login');
 });
 
+// Connexion
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 
+// Routes accessibles uniquement après connexion
 Route::middleware('auth')->group(function () {
 
+    // Déconnexion
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 

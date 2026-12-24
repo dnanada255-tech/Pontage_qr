@@ -10,10 +10,12 @@ class CheckRole
 {
     public function handle(Request $request, Closure $next, string $role): Response
     {
+        // Vérifier si l'utilisateur est connecté
         if (!$request->user()) {
             return redirect('/login');
         }
 
+        // Vérifier son rôle
         if ($request->user()->role !== $role) {
             abort(403, 'Accès interdit : vous n’avez pas l’autorisation.');
         }
