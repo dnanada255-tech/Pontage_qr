@@ -7,46 +7,44 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Créer la table des présences des étudiants.
      */
     public function up(): void
-    {   
-
-        // création de la table des présences
+    {
         Schema::create('attendances', function (Blueprint $table) {
-            
-            //identifiant unique de la table des présences
+
+            // Identifiant unique de la présence
             $table->id();
 
-            //identifiant de la séance concernée
-            $table->foreignID('session_id')
-                  ->constrained('seances')
-                  ->cascade0nDelete();
+            // Identifiant de la séance concernée
+            $table->foreignId('session_id')
+                ->constrained('seances')
+                ->cascadeOnDelete();
 
-            // identifiant de l'étudiant
-            $table->foreignID('student_id')
-                  ->constrained('users')
-                  ->cascade0nDelete();
+            // Identifiant de l'étudiant
+            $table->foreignId('student_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
 
-            // statut de sprésences de l'étudiant
+            // Statut de présence de l'étudiant
             $table->enum('status', [
                 'present',
                 'absent'
             ])->default('present');
 
-            //date et heure d'enregistrement de la présence
+            // Date et heure d'enregistrement de la présence
             $table->timestamp('marked_at')->nullable();
 
-            // empecher un étudiant de s'enregistrer plusieurs fois dans la même séance
+            // Empêcher le double pointage pour une même séance
             $table->unique(['session_id', 'student_id']);
 
-            // date de création et de modification
+            // Dates de création et de modification
             $table->timestamps();
         });
     }
 
     /**
-     * Reverse the migrations.
+     * Supprimer la table des présences.
      */
     public function down(): void
     {

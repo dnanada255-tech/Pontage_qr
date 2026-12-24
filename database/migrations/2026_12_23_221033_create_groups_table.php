@@ -7,26 +7,25 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Créer la table des groupes.
      */
     public function up(): void
-    {   
-        // création de la table des groupes
+    {
         Schema::create('groups', function (Blueprint $table) {
 
-            // identifiant unique du groupe
+            // Identifiant unique du groupe
             $table->id();
 
-            // nom du grope ex: grs
+            // Enregistrer le nom du groupe (exemple : GRS)
             $table->string('name');
 
-            // date de création et de modification
+            // Ajouter les dates de création et de modification
             $table->timestamps();
         });
     }
 
     /**
-     * Reverse the migrations.
+     * Supprimer la table des groupes.
      */
     public function down(): void
     {

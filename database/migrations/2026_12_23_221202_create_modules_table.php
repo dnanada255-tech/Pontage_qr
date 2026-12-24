@@ -7,29 +7,44 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Créer la table des affectations entre les groupes,
+     * les modules et les professeurs.
      */
     public function up(): void
-    {   
-        // dréation de la tabledes modules
-        Schema::create('modules', function (Blueprint $table) {
+    {
+        Schema::create('group_module', function (Blueprint $table) {
 
-            // identifiant unique du module
+            // Identifiant unique de l'affectation
             $table->id();
 
-            // Nom du module (ex: Administraion Réseaux)
-            $table->string('name');
+            // Associer l'affectation à un groupe
+            $table->foreignId('group_id')
+                ->constrained('groups')
+                ->cascadeOnDelete();
 
-            //date de création et de modification
+            // Associer l'affectation à un module
+            $table->foreignId('module_id')
+                ->constrained('modules')
+                ->cascadeOnDelete();
+
+            // Associer l'affectation à un professeur
+            $table->foreignId('professor_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
+
+            // Empêcher la répétition du même module dans un groupe
+            $table->unique(['group_id', 'module_id']);
+
+            // Ajouter les dates de création et de modification
             $table->timestamps();
         });
     }
 
     /**
-     * Reverse the migrations.
+     * Supprimer la table des affectations.
      */
     public function down(): void
     {
-        Schema::dropIfExists('modules');
+        Schema::dropIfExists('group_module');
     }
 };

@@ -1,46 +1,37 @@
 <?php
-
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Ajouter une clé étrangère pour associer un utilisateur à un groupe.
      */
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            
-            // définir le role de chaque utilisateur
-            $table->enum('role', [
-                'admin',
-                'professor',
-                'student'
-            ])->default('student');
 
-            // associer un étudiant à un groupe
-            // les professers et admins n'ont pas de groupe obligatoire
-            $table->foreignID('group_id')
+            // Ajouter la colonne group_id pour identifier le groupe de l'étudiant
+            $table->foreignId('group_id')
                 ->nullable()
                 ->constrained('groups')
-                ->null0nDelete();
+                ->nullOnDelete();
+
         });
     }
-
     /**
-     * Reverse the migrations.
+     * Supprimer la relation entre les utilisateurs et les groupes.
      */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            
-            //supprimer la clé étrangère
+
+            // Supprimer la clé étrangère associée au groupe
             $table->dropForeign(['group_id']);
 
-            //supprimer les colonnes ajoutées
-            $table->dropColumn(['role', 'group_id']);
+            // Supprimer la colonne group_id
+            $table->dropColumn('group_id');
+
         });
     }
 };

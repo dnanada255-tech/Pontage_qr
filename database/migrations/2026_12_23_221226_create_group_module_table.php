@@ -7,43 +7,41 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
-     * Run the migrations.
+     * Créer la table intermédiaire entre les groupes,
+     * les modules et les professeurs.
      */
     public function up(): void
-    {   
-
-        // création de la table intermédiaire
+    {
         Schema::create('group_module', function (Blueprint $table) {
-            
-            // identifiant unique
+
+            // Identifiant unique
             $table->id();
 
-            //clé étrangère vers la table groups
-            $table->foreignID('group_id')
-                  ->constrained('groups')
-                  ->cascade0nDelete();
+            // Clé étrangère vers la table groups
+            $table->foreignId('group_id')
+                ->constrained('groups')
+                ->cascadeOnDelete();
 
-            // clé étrangère vers la table modules
-                $table->foreignID('module_id')
-                      ->constrained('modules')
-                      ->cascade0nDelete();
-                      
-            // identifiant du professeur résponsable du module
-            $table->foreignID('professor_id')
-                  ->constrained('users')
-                  ->cascade0nDelete();
-                  
-            //un module ne peut étre associé qu'à un seul professeur
-            //dans un même groupe, mais un professeur peut avoir plusieurs modules dans différents groupes
+            // Clé étrangère vers la table modules
+            $table->foreignId('module_id')
+                ->constrained('modules')
+                ->cascadeOnDelete();
+
+            // Identifiant du professeur responsable du module
+            $table->foreignId('professor_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
+
+            // Un seul professeur par module dans un même groupe
             $table->unique(['group_id', 'module_id']);
-            
-            // date de création et de modification
+
+            // Dates de création et de modification
             $table->timestamps();
         });
     }
 
     /**
-     * Reverse the migrations.
+     * Supprimer la table intermédiaire.
      */
     public function down(): void
     {

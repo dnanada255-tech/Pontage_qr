@@ -21,7 +21,7 @@ return new class extends Migration
             // module, groupe et professeur concernés
             $table->foreignID('group_module_id')
                   ->constrained('group_module')
-                  ->cascade0nDelete();
+                  ->cascadeOnDelete();
             
             // code unique utilisé pour identifier le qr code
             $table->string('qr_token')->unique();      
@@ -40,6 +40,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('sessions');
+        Schema::dropIfExists('seances');
     }
 };
