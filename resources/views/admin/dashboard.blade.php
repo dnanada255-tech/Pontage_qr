@@ -28,12 +28,25 @@
             flex-wrap: wrap;
         }
 
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
         .card {
             background: white;
             padding: 25px;
             width: 200px;
             border-radius: 8px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
         }
 
         .card h3 {
@@ -65,25 +78,37 @@
 
         <div class="cards">
 
-            <div class="card">
-                <h3>Étudiants</h3>
-                <p>Gestion des étudiants</p>
-            </div>
+            <!-- Étudiants -->
+            <a href="{{ route('admin.students.index') }}" class="card-link">
+                <div class="card">
+                    <h3>Étudiants</h3>
+                    <p>Gestion des étudiants</p>
+                </div>
+            </a>
 
-            <div class="card">
-                <h3>Professeurs</h3>
-                <p>Gestion des professeurs</p>
-            </div>
+            <!-- Professeurs -->
+            <a href="{{ url('/admin/professors') }}" class="card-link">
+                <div class="card">
+                    <h3>Professeurs</h3>
+                    <p>Gestion des professeurs</p>
+                </div>
+            </a>
 
-            <div class="card">
-                <h3>Groupes</h3>
-                <p>Gestion des groupes</p>
-            </div>
+            <!-- Groupes -->
+            <a href="{{ url('/admin/groups') }}" class="card-link">
+                <div class="card">
+                    <h3>Groupes</h3>
+                    <p>Gestion des groupes</p>
+                </div>
+            </a>
 
-            <div class="card">
-                <h3>Modules</h3>
-                <p>Gestion des modules</p>
-            </div>
+            <!-- Modules -->
+            <a href="{{ url('/admin/modules') }}" class="card-link">
+                <div class="card">
+                    <h3>Modules</h3>
+                    <p>Gestion des modules</p>
+                </div>
+            </a>
 
         </div>
 

@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Group extends Model
 {
+    protected $fillable = [
+        'name',
+    ];
+
     // Un groupe contient plusieurs étudiants
     public function students(): HasMany
     {

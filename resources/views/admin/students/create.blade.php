@@ -3,71 +3,82 @@
 
 @section('content')
 
-<div class="container">
+<div class="container students-page">
 
-    <h1>Ajouter un étudiant</h1>
-
-    <form action="{{ route('admin.students.store') }}" method="POST">
-
-        @csrf
-
+    <div class="page-header">
         <div>
-            <label>Nom complet :</label>
-            <input type="text" name="name" value="{{ old('name') }}" required>
-            @error('name')
-                <p>{{ $message }}</p>
-            @enderror
+            <h1>Ajouter un étudiant</h1>
+            <p>Remplissez les informations du nouvel étudiant.</p>
         </div>
+    </div>
 
-        <br>
+    <div class="form-card">
 
-        <div>
-            <label>Email :</label>
-            <input type="email" name="email" value="{{ old('email') }}" required>
-            @error('email')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
+        <form action="{{ route('admin.students.store') }}" method="POST">
 
-        <br>
+            @csrf
 
-        <div>
-            <label>Mot de passe :</label>
-            <input type="password" name="password" required>
-            @error('password')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
+            <div class="form-group">
+                <label for="name">Nom complet :</label>
+                <input type="text" id="name" name="name"
+                       value="{{ old('name') }}" required>
 
-        <br>
+                @error('name')
+                    <p class="error-message">{{ $message }}</p>
+                @enderror
+            </div>
 
-        <div>
-            <label>Groupe :</label>
+            <div class="form-group">
+                <label for="email">Email :</label>
+                <input type="email" id="email" name="email"
+                       value="{{ old('email') }}" required>
 
-            <select name="group_id" required>
-                <option value="">-- Choisir un groupe --</option>
+                @error('email')
+                    <p class="error-message">{{ $message }}</p>
+                @enderror
+            </div>
 
-                @foreach ($groups as $group)
-                    <option value="{{ $group->id }}"
-                        {{ old('group_id') == $group->id ? 'selected' : '' }}>
-                        {{ $group->name }}
-                    </option>
-                @endforeach
+            <div class="form-group">
+                <label for="password">Mot de passe :</label>
+                <input type="password" id="password" name="password" required>
 
-            </select>
+                @error('password')
+                    <p class="error-message">{{ $message }}</p>
+                @enderror
+            </div>
 
-            @error('group_id')
-                <p>{{ $message }}</p>
-            @enderror
-        </div>
+            <div class="form-group">
+                <label for="group_id">Groupe :</label>
 
-        <br>
+                <select name="group_id" id="group_id" required>
+                    <option value="">-- Choisir un groupe --</option>
 
-        <button type="submit">Ajouter l'étudiant</button>
+                    @foreach ($groups as $group)
+                        <option value="{{ $group->id }}"
+                            {{ old('group_id') == $group->id ? 'selected' : '' }}>
+                            {{ $group->name }}
+                        </option>
+                    @endforeach
+                </select>
 
-        <a href="{{ route('admin.students.index') }}">Annuler</a>
+                @error('group_id')
+                    <p class="error-message">{{ $message }}</p>
+                @enderror
+            </div>
 
-    </form>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                    Ajouter l'étudiant
+                </button>
+
+                <a href="{{ route('admin.students.index') }}" class="btn-secondary">
+                    Annuler
+                </a>
+            </div>
+
+        </form>
+
+    </div>
 
 </div>
 

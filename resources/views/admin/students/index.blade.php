@@ -1,53 +1,75 @@
-
 @extends('layouts.app')
 
 @section('content')
 
-<div class="container">
+<div class="container students-page">
 
-    <h1>Gestion des étudiants</h1>
+    <div class="page-header">
+        <div>
+            <h1>Gestion des étudiants</h1>
+            <p>Consultez et gérez la liste des étudiants.</p>
+        </div>
+
+        <a href="{{ route('admin.students.create') }}" class="btn-primary">
+            + Ajouter un étudiant
+        </a>
+    </div>
 
     @if (session('success'))
-        <p style="color: green;">
+        <div class="success-message">
             {{ session('success') }}
-        </p>
+        </div>
     @endif
 
-    <a href="{{ route('admin.students.create') }}">
-        Ajouter un étudiant
-    </a>
+    <div class="table-card">
+        <table class="students-table">
 
-    <br><br>
-
-    <table border="1" cellpadding="10" cellspacing="0">
-
-        <thead>
-            <tr>
-                <th>Nom</th>
-                <th>Email</th>
-                <th>Groupe</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @forelse ($students as $student)
-
+            <thead>
                 <tr>
-                    <td>{{ $student->name }}</td>
-                    <td>{{ $student->email }}</td>
-                    <td>{{ $student->group->name ?? 'Aucun groupe' }}</td>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Groupe</th>
+                    <th>Actions</th>
                 </tr>
+            </thead>
 
-            @empty
+            <tbody>
+                @forelse ($students as $student)
+                    <tr>
+                        <td>{{ $student->name }}</td>
+                        <td>{{ $student->email }}</td>
+                        <td>{{ $student->group->name ?? 'Aucun groupe' }}</td>
 
-                <tr>
-                    <td colspan="3">Aucun étudiant trouvé.</td>
-                </tr>
+                        <td class="actions-cell">
 
-            @endforelse
-        </tbody>
+                            <a href="{{ route('admin.students.edit', $student->id) }}"
+                               class="btn-edit">
+                                Modifier
+                            </a>
 
-    </table>
+                            <form action="{{ route('admin.students.destroy', $student->id) }}"
+                                  method="POST">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit" class="btn-delete">
+                                    Supprimer
+                                </button>
+                            </form>
+
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="empty-message">
+                            Aucun étudiant trouvé.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+
+        </table>
+    </div>
 
 </div>
 
