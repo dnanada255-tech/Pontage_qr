@@ -33,12 +33,7 @@ class AuthController extends Controller
 
             $request->session()->regenerate();
 
-            return match (Auth::user()->role) {
-                'admin' => redirect()->route('admin.dashboard'),
-                'professeur' => redirect()->route('professor.dashboard'),
-                'student' => redirect()->route('student.dashboard'),
-                default => abort(403),
-            };
+            return redirect()->route('dashboard');
         }
 
         return back()->withErrors([
@@ -54,7 +49,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login');
+        return redirect('/');
     }
 
     // Dashboard administrateur
