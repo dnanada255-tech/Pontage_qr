@@ -7,12 +7,12 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: #FCE7F3;
+            background: #F4F5F9;
             padding: 30px;
         }
 
         h1 {
-            color: #831843;
+            color: #203F63;
             text-align: center;
         }
 
@@ -21,17 +21,27 @@
             background: white;
             border-collapse: collapse;
             margin-top: 25px;
+            border-radius: 8px;
+            overflow: hidden;
         }
 
         th, td {
             padding: 12px;
-            border: 1px solid #C21870;
+            border: 1px solid #DCE2EA;
             text-align: center;
         }
 
         th {
-            background: #831843;
+            background: #203F63;
             color: white;
+        }
+
+        td {
+            color: #222222;
+        }
+
+        tr:hover {
+            background: #EEF2F7;
         }
     </style>
 </head>
