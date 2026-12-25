@@ -6,6 +6,9 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\ProfesseurController;
+use App\Http\Controllers\ModuleController;
+use App\Http\Controllers\AffectationController;
+use App\Http\Controllers\SeanceController;
 
 // Page d'accueil
 Route::get('/', function () {
@@ -28,6 +31,52 @@ Route::get('/professeurs/create', [ProfesseurController::class, 'create'])
 Route::post('/professeurs', [ProfesseurController::class, 'store'])
     ->name('professeurs.store');
 
+Route::get('/professeurs/{id}/edit', [ProfesseurController::class, 'edit'])
+    ->name('professeurs.edit');
+
+Route::put('/professeurs/{id}', [ProfesseurController::class, 'update'])
+    ->name('professeurs.update');
+
+Route::patch('/professeurs/{id}/status', [ProfesseurController::class, 'toggleStatus'])
+    ->name('professeurs.toggleStatus');
+
+Route::delete('/professeurs/{id}', [ProfesseurController::class, 'destroy'])
+    ->name('professeurs.destroy');
+
+// Espace professeur
+Route::get('/espace-professeur', [ProfesseurController::class, 'espace'])
+    ->middleware('auth')
+    ->name('professeur.espace');
+
+// Gestion des modules
+Route::get('/modules', [ModuleController::class, 'index'])
+    ->name('modules.index');
+
+Route::get('/modules/create', [ModuleController::class, 'create'])
+    ->name('modules.create');
+
+Route::post('/modules', [ModuleController::class, 'store'])
+    ->name('modules.store');
+
+Route::get('/modules/{id}/edit', [ModuleController::class, 'edit'])
+    ->name('modules.edit');
+
+Route::put('/modules/{id}', [ModuleController::class, 'update'])
+    ->name('modules.update');
+
+Route::delete('/modules/{id}', [ModuleController::class, 'destroy'])
+    ->name('modules.destroy');
+
+// Gestion des affectations
+Route::get('/affectations', [AffectationController::class, 'index'])
+    ->name('affectations.index');
+
+Route::get('/affectations/create', [AffectationController::class, 'create'])
+    ->name('affectations.create');
+
+Route::post('/affectations', [AffectationController::class, 'store'])
+    ->name('affectations.store');
+
 // Routes accessibles après connexion
 Route::middleware('auth')->group(function () {
 
@@ -35,7 +84,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Dashboard général
+    // Dashboard selon le rôle
     Route::get('/dashboard', function () {
         return match (auth()->user()->role) {
             'admin' => redirect()->route('admin.dashboard'),
@@ -45,7 +94,26 @@ Route::middleware('auth')->group(function () {
         };
     })->name('dashboard');
 
-    // Gestion du profil
+    // Gestion des séances
+    Route::get('/seances', [SeanceController::class, 'index'])
+        ->name('seances.index');
+
+    Route::get('/seances/create', [SeanceController::class, 'create'])
+        ->name('seances.create');
+
+    Route::post('/seances', [SeanceController::class, 'store'])
+        ->name('seances.store');
+
+    Route::patch('/seances/{id}/start', [SeanceController::class, 'start'])
+        ->name('seances.start');
+
+    Route::patch('/seances/{id}/close', [SeanceController::class, 'close'])
+        ->name('seances.close');
+
+    Route::get('/seances/{id}/presences', [SeanceController::class, 'presences'])
+        ->name('seances.presences');
+
+    // Profil utilisateur
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');
 
@@ -55,7 +123,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
-    // Espace Administrateur
+    // Espace administrateur
     Route::middleware('role:admin')->group(function () {
 
         Route::get('/admin/dashboard', [AuthController::class, 'showAdminDashboard'])
@@ -107,17 +175,15 @@ Route::middleware('auth')->group(function () {
             ->name('admin.groups.store');
     });
 
-    // Espace Professeur
+    // Espace professeur
     Route::middleware('role:professeur')->group(function () {
-
         Route::get('/professor/dashboard', function () {
             return view('professor.dashboard');
         })->name('professor.dashboard');
     });
 
-    // Espace Étudiant
+    // Espace étudiant
     Route::middleware('role:student')->group(function () {
-
         Route::get('/student/dashboard', function () {
             return view('student.dashboard');
         })->name('student.dashboard');

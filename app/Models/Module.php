@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Module extends Model
 {
+    protected $fillable = [
+        'name',
+    ];
+
     // Les affectations de ce module
     public function groupModules(): HasMany
     {

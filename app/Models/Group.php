@@ -19,17 +19,22 @@ class Group extends Model
                     ->where('role', 'student');
     }
 
-    // Un groupe peut avoir plusieurs associations avec les modules
+    // Les associations entre groupes et modules
     public function groupModules(): HasMany
     {
         return $this->hasMany(GroupModule::class, 'group_id');
     }
 
-    // Relation entre les groupes et les modules
+    // Relation plusieurs-à-plusieurs avec les modules
     public function modules(): BelongsToMany
     {
-        return $this->belongsToMany(Module::class, 'group_module', 'group_id', 'module_id')
-                    ->withPivot('professor_id')
-                    ->withTimestamps();
+        return $this->belongsToMany(
+            Module::class,
+            'group_module',
+            'group_id',
+            'module_id'
+        )
+        ->withPivot('professor_id')
+        ->withTimestamps();
     }
 }
