@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,17 +8,22 @@
         body {
             font-family: Arial, sans-serif;
             margin: 0;
-            background-color: #f2f4f8;
+            background-color: #F4F5F9;
+            color: #222222;
         }
 
         header {
-            background-color: #176b68;
+            background-color: #203F63;
             color: white;
             padding: 20px;
         }
 
         .container {
             padding: 30px;
+        }
+
+        h1 {
+            color: #203F63;
         }
 
         .cards {
@@ -33,20 +37,35 @@
             padding: 25px;
             width: 220px;
             border-radius: 8px;
+            border: 1px solid #DCE2EA;
             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            background: #EEF2F7;
         }
 
         .card h3 {
-            color: #176b68;
+            color: #203F63;
         }
 
         button {
-            background-color: #dc3545;
+            background-color: #B91C1C;
             color: white;
             border: none;
             padding: 10px 18px;
             border-radius: 5px;
             cursor: pointer;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            opacity: 0.85;
         }
     </style>
 </head>
@@ -65,25 +84,30 @@
 
         <div class="cards">
 
-            <div class="card">
+            <a href="{{ route('professeur.espace') }}" class="card">
                 <h3>Mes groupes</h3>
                 <p>Consulter les groupes qui vous sont affectés.</p>
-            </div>
+            </a>
 
-            <div class="card">
+            <a href="{{ route('professeur.espace') }}" class="card">
                 <h3>Mes modules</h3>
                 <p>Consulter les modules que vous enseignez.</p>
-            </div>
+            </a>
 
-            <div class="card">
+            <a href="{{ route('seances.index') }}" class="card">
                 <h3>Séances</h3>
                 <p>Créer et gérer vos séances de cours.</p>
-            </div>
+            </a>
 
-            <div class="card">
+            <a href="{{ route('seances.presences', 1) }}" class="card">
                 <h3>Présences</h3>
                 <p>Consulter les listes de présence et d'absence.</p>
-            </div>
+            </a>
+
+            <a href="{{ route('professor.reports') }}" class="card">
+                <h3>Rapports</h3>
+                <p>Consulter les statistiques des séances et des présences.</p>
+            </a>
 
         </div>
 

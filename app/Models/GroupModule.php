@@ -8,29 +8,35 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class GroupModule extends Model
 {
-
     protected $table = 'group_module';
-    // L'affectation appartient à un groupe
+
+    // Relation avec le groupe
     public function group(): BelongsTo
     {
-        return $this->belongsTo(Group::class);
+        return $this->belongsTo(Group::class, 'group_id');
     }
 
-    // L'affectation appartient à un module
+    // Alias utilisé par SeanceController
+    public function groupe(): BelongsTo
+    {
+        return $this->belongsTo(Group::class, 'group_id');
+    }
+
+    // Relation avec le module
     public function module(): BelongsTo
     {
-        return $this->belongsTo(Module::class);
+        return $this->belongsTo(Module::class, 'module_id');
     }
 
-    // L'affectation appartient à un professeur
+    // Relation avec le professeur
     public function professeur(): BelongsTo
     {
         return $this->belongsTo(User::class, 'professor_id');
     }
 
-    // Une affectation peut avoir plusieurs sessions
+    // Une affectation peut avoir plusieurs séances
     public function sessions(): HasMany
     {
-        return $this->hasMany(Session::class);
+        return $this->hasMany(Session::class, 'group_module_id');
     }
 }

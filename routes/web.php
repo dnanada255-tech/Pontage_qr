@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfesseurController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\AffectationController;
 use App\Http\Controllers\SeanceController;
+use App\Http\Controllers\ReportController;
 
 // Page d'accueil
 Route::get('/', function () {
@@ -159,6 +160,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/groups/create', [GroupController::class, 'create'])
             ->name('admin.groups.create');
 
+        Route::post('/admin/groups', [GroupController::class, 'store'])
+            ->name('admin.groups.store');
+
         Route::get('/admin/groups/{group}', [GroupController::class, 'show'])
             ->name('admin.groups.show');
 
@@ -170,16 +174,30 @@ Route::middleware('auth')->group(function () {
 
         Route::delete('/admin/groups/{group}', [GroupController::class, 'destroy'])
             ->name('admin.groups.destroy');
-
-        Route::post('/admin/groups', [GroupController::class, 'store'])
-            ->name('admin.groups.store');
     });
 
     // Espace professeur
     Route::middleware('role:professeur')->group(function () {
+
         Route::get('/professor/dashboard', function () {
             return view('professor.dashboard');
         })->name('professor.dashboard');
+
+        // Gestion des rapports
+        Route::get('/professor/reports', [ReportController::class, 'index'])
+            ->name('professor.reports');
+
+        // Export CSV
+        Route::get('/professor/reports/export', [ReportController::class, 'export'])
+            ->name('professor.reports.export');
+
+        // Export Excel
+        Route::get('/professor/reports/export-excel', [ReportController::class, 'exportExcel'])
+            ->name('professor.reports.exportExcel');
+
+        // Export PDF
+        Route::get('/professor/reports/export-pdf', [ReportController::class, 'exportPdf'])
+            ->name('professor.reports.exportPdf');
     });
 
     // Espace étudiant

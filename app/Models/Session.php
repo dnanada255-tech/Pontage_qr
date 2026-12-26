@@ -8,17 +8,23 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Session extends Model
 {
-
     protected $table = 'seances';
-    // La session appartient à une affectation groupe-module-professeur
-    public function groupModule(): BelongsTo
+
+    protected function casts(): array
     {
-        return $this->belongsTo(GroupModule::class);
+        return [
+            'start_time' => 'datetime',
+            'end_time' => 'datetime',
+        ];
     }
 
-    // Une session possède plusieurs présences
+    public function groupModule(): BelongsTo
+    {
+        return $this->belongsTo(GroupModule::class, 'group_module_id');
+    }
+
     public function attendances(): HasMany
     {
-        return $this->hasMany(Attendance::class);
+        return $this->hasMany(Attendance::class, 'session_id');
     }
 }
