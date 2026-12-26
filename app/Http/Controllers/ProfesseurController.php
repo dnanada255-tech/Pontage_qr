@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class ProfesseurController extends Controller
 {
     // Afficher la liste des professeurs
     public function index()
     {
-        $professeurs = User::where('role', 'professeur')->get();
+        $professeurs = User::where('role', 'professor')->get();
 
         return view('professeurs.index', compact('professeurs'));
     }
@@ -34,8 +35,8 @@ class ProfesseurController extends Controller
         User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => $request->password,
-            'role' => 'professeur',
+            'password' => Hash::make($request->password),
+            'role' => 'professor',
             'is_active' => true,
         ]);
 
@@ -46,7 +47,7 @@ class ProfesseurController extends Controller
     // Afficher le formulaire de modification
     public function edit($id)
     {
-        $professeur = User::where('role', 'professeur')
+        $professeur = User::where('role', 'professor')
             ->findOrFail($id);
 
         return view('professeurs.edit', compact('professeur'));
@@ -55,7 +56,7 @@ class ProfesseurController extends Controller
     // Enregistrer les modifications
     public function update(Request $request, $id)
     {
-        $professeur = User::where('role', 'professeur')
+        $professeur = User::where('role', 'professor')
             ->findOrFail($id);
 
         $request->validate([
@@ -68,7 +69,7 @@ class ProfesseurController extends Controller
         $professeur->email = $request->email;
 
         if ($request->filled('password')) {
-            $professeur->password = $request->password;
+            $professeur->password = Hash::make($request->password);
         }
 
         $professeur->save();
@@ -80,7 +81,7 @@ class ProfesseurController extends Controller
     // Activer ou désactiver un professeur
     public function toggleStatus($id)
     {
-        $professeur = User::where('role', 'professeur')
+        $professeur = User::where('role', 'professor')
             ->findOrFail($id);
 
         $professeur->is_active = !$professeur->is_active;
@@ -97,7 +98,7 @@ class ProfesseurController extends Controller
     // Supprimer un professeur
     public function destroy($id)
     {
-        $professeur = User::where('role', 'professeur')
+        $professeur = User::where('role', 'professor')
             ->findOrFail($id);
 
         $hasAssignments = DB::table('group_module')
