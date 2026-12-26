@@ -67,7 +67,7 @@ class ModuleController extends Controller
         $module = Module::findOrFail($id);
 
         // Vérifier si le module possède des affectations
-        if ($module->groups()->exists()) {
+        if ($module->groupModules()->exists()) {
             return redirect()->route('modules.index')
                 ->with('error', 'Impossible de supprimer ce module : il possède des affectations.');
         }
