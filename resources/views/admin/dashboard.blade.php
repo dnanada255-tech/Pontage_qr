@@ -3,6 +3,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - Pointage QR</title>
 
     <style>
@@ -53,6 +54,10 @@
             color: #1e3a5f;
         }
 
+        .card p {
+            color: #666;
+        }
+
         button {
             background-color: #dc3545;
             color: white;
@@ -60,6 +65,11 @@
             padding: 10px 18px;
             border-radius: 5px;
             cursor: pointer;
+            margin-top: 30px;
+        }
+
+        button:hover {
+            background-color: #bb2d3b;
         }
     </style>
 </head>
@@ -87,7 +97,7 @@
             </a>
 
             <!-- Professeurs -->
-            <a href="{{ url('/admin/professors') }}" class="card-link">
+            <a href="{{ route('professeurs.index') }}" class="card-link">
                 <div class="card">
                     <h3>Professeurs</h3>
                     <p>Gestion des professeurs</p>
@@ -95,7 +105,7 @@
             </a>
 
             <!-- Groupes -->
-            <a href="{{ url('/admin/groups') }}" class="card-link">
+            <a href="{{ route('admin.groups.index') }}" class="card-link">
                 <div class="card">
                     <h3>Groupes</h3>
                     <p>Gestion des groupes</p>
@@ -103,15 +113,24 @@
             </a>
 
             <!-- Modules -->
-            <a href="{{ url('/admin/modules') }}" class="card-link">
+            <a href="{{ route('modules.index') }}" class="card-link">
                 <div class="card">
                     <h3>Modules</h3>
                     <p>Gestion des modules</p>
                 </div>
             </a>
 
+            <!-- Affectations -->
+            <a href="{{ route('affectations.index') }}" class="card-link">
+                <div class="card">
+                    <h3>Affectations</h3>
+                    <p>Gestion des affectations</p>
+                </div>
+            </a>
+
         </div>
 
+        <!-- Déconnexion -->
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit">Se déconnecter</button>

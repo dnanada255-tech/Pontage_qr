@@ -5,6 +5,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\GroupController;
+use App\Http\Controllers\QrCodeController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\ProfesseurController;
 use App\Http\Controllers\ModuleController;
 use App\Http\Controllers\AffectationController;
@@ -198,14 +201,28 @@ Route::middleware('auth')->group(function () {
         // Export PDF
         Route::get('/professor/reports/export-pdf', [ReportController::class, 'exportPdf'])
             ->name('professor.reports.exportPdf');
+
+        // Afficher le QR Code d'une séance
+        Route::get('/professor/sessions/{session}/qrcode', [QrCodeController::class, 'show'])
+            ->name('professor.sessions.qrcode');
     });
 
     // Espace étudiant
     Route::middleware('role:student')->group(function () {
-        Route::get('/student/dashboard', function () {
-            return view('student.dashboard');
-        })->name('student.dashboard');
+
+        Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])
+            ->name('student.dashboard');
+
+        // Scanner le QR Code et enregistrer la présence
+        Route::get('/attendance/scan/{token}', [AttendanceController::class, 'scan'])
+            ->name('attendance.scan');
+
+        // Résultat du pointage
+        Route::get('/student/attendance-result', function () {
+            return view('student.attendance-result');
+        })->name('student.attendance-result');
     });
+
 });
 
 // Routes Breeze

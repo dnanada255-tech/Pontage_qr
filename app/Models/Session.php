@@ -10,6 +10,13 @@ class Session extends Model
 {
     protected $table = 'seances';
 
+    protected $fillable = [
+        'group_module_id',
+        'qr_token',
+        'start_time',
+        'end_time',
+    ];
+
     protected function casts(): array
     {
         return [
@@ -18,11 +25,13 @@ class Session extends Model
         ];
     }
 
+    // La session appartient à une affectation groupe-module-professeur
     public function groupModule(): BelongsTo
     {
         return $this->belongsTo(GroupModule::class, 'group_module_id');
     }
 
+    // Une session possède plusieurs présences
     public function attendances(): HasMany
     {
         return $this->hasMany(Attendance::class, 'session_id');

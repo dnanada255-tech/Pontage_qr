@@ -1,98 +1,120 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard Étudiant - Pointage QR</title>
+@extends('layouts.app')
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f2f4f8;
-        }
+@section('content')
 
-        header {
-            background-color: #59418c;
-            color: white;
-            padding: 20px;
-        }
+<div class="container" style="padding: 30px;">
 
-        .container {
-            padding: 30px;
-        }
+    <h2 style="color: #59418c; margin-bottom: 8px;">
+        Espace étudiant
+    </h2>
 
-        .cards {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
+    <p style="color: #777; margin-bottom: 25px;">
+        Bienvenue, {{ $student->name }}
+    </p>
 
-        .card {
-            background: white;
-            padding: 25px;
-            width: 220px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
+    <div style="
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: stretch;
+    ">
 
-        .card h3 {
-            color: #59418c;
-        }
-
-        button {
-            background-color: #dc3545;
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <h2>Pointage QR - Espace Étudiant</h2>
-    </header>
-
-    <div class="container">
-
-        <h1>Bienvenue dans votre espace Étudiant</h1>
-
-        <p>Consultez vos informations et votre suivi de présence.</p>
-
-        <div class="cards">
-
-            <div class="card">
-                <h3>Mon groupe</h3>
-                <p>Consulter votre groupe et votre filière.</p>
-            </div>
-
-            <div class="card">
-                <h3>Mes modules</h3>
-                <p>Consulter les modules et les professeurs.</p>
-            </div>
-
-            <div class="card">
-                <h3>Mes présences</h3>
-                <p>Consulter votre historique de présence.</p>
-            </div>
-
-            <div class="card">
-                <h3>Mes absences</h3>
-                <p>Consulter vos absences.</p>
-            </div>
-
+        <!-- Carte Groupe -->
+        <div style="background: white; padding: 20px; border-radius: 12px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+                    border: 1px solid #eee; flex: 1; min-width: 180px;">
+            <h4 style="color: #59418c;">Mon groupe</h4>
+            <p style="font-size: 20px; font-weight: bold; margin: 10px 0;">
+                {{ $student->group->name ?? 'Non affecté' }}
+            </p>
         </div>
 
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit">Se déconnecter</button>
-        </form>
+        <!-- Carte Modules -->
+        <div style="background: white; padding: 20px; border-radius: 12px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+                    border: 1px solid #eee; flex: 1; min-width: 180px;">
+            <h4 style="color: #59418c;">Mes modules</h4>
+            <p style="font-size: 20px; font-weight: bold; margin: 10px 0;">
+                {{ $groupModules->count() }}
+            </p>
+        </div>
+
+        <!-- Carte Présences -->
+        <div style="background: white; padding: 20px; border-radius: 12px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+                    border: 1px solid #eee; flex: 1; min-width: 180px;">
+            <h4 style="color: #59418c;">Mes présences</h4>
+            <p style="font-size: 20px; font-weight: bold; margin: 10px 0;">
+                Consulter
+            </p>
+        </div>
+
+        <!-- Carte Absences -->
+        <div style="background: white; padding: 20px; border-radius: 12px;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+                    border: 1px solid #eee; flex: 1; min-width: 180px;">
+            <h4 style="color: #59418c;">Mes absences</h4>
+            <p style="font-size: 20px; font-weight: bold; margin: 10px 0;">
+                Consulter
+            </p>
+        </div>
 
     </div>
 
-</body>
-</html>
+    <!-- Liste des modules -->
+    <h3 style="color: #59418c; margin-top: 35px; margin-bottom: 18px;">
+        Détails de mes modules
+    </h3>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+
+        @forelse($groupModules as $groupModule)
+
+            <div style="
+                background: white;
+                border: 1px solid #eee;
+                border-radius: 12px;
+                padding: 18px;
+                min-width: 200px;
+                flex: 1;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            ">
+                <h4 style="color: #59418c;">
+                    {{ $groupModule->module->name ?? 'Module' }}
+                </h4>
+
+                <p style="color: #777; margin-top: 10px;">
+                    Professeur :
+                    {{ $groupModule->professeur->name ?? 'Non affecté' }}
+                </p>
+            </div>
+
+        @empty
+
+            <p style="color: #888;">
+                Aucun module disponible pour le moment.
+            </p>
+
+        @endforelse
+
+    </div>
+
+    <!-- Déconnexion -->
+    <form method="POST" action="{{ route('logout') }}" style="margin-top: 30px;">
+        @csrf
+        <button type="submit" style="
+            background: #59418c;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        ">
+            Déconnexion
+        </button>
+    </form>
+
+</div>
+
+@endsection
