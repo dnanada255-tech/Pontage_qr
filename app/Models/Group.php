@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Group extends Model
 {
@@ -18,9 +19,22 @@ class Group extends Model
                     ->where('role', 'student');
     }
 
-    // Un groupe peut avoir plusieurs associations avec les modules
+    // Les associations entre groupes et modules
     public function groupModules(): HasMany
     {
-        return $this->hasMany(GroupModule::class);
+        return $this->hasMany(GroupModule::class, 'group_id');
+    }
+
+    // Relation plusieurs-à-plusieurs avec les modules
+    public function modules(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Module::class,
+            'group_module',
+            'group_id',
+            'module_id'
+        )
+        ->withPivot('professor_id')
+        ->withTimestamps();
     }
 }
