@@ -6,6 +6,10 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\GroupController;
+use App\Http\Controllers\QrCodeController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\StudentDashboardController;
+
 
 // Page d'accueil
 Route::get('/', function () {
@@ -45,6 +49,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 
+
     // Espace Administrateur
     Route::middleware('role:admin')->group(function () {
 
@@ -69,43 +74,36 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/students/{student}/edit', [StudentController::class, 'edit'])
             ->name('admin.students.edit');
 
-        // Enregistrer les modifications
         Route::put('/admin/students/{student}', [StudentController::class, 'update'])
             ->name('admin.students.update');
 
-        // Supprimer un étudiant
         Route::delete('/admin/students/{student}', [StudentController::class, 'destroy'])
             ->name('admin.students.destroy');
+
 
         // Gestion des groupes
         Route::get('/admin/groups', [GroupController::class, 'index'])
             ->name('admin.groups.index');
 
-        // Afficher le formulaire d'ajout d'un groupe
         Route::get('/admin/groups/create', [GroupController::class, 'create'])
             ->name('admin.groups.create');
 
-        // Afficher les étudiants d'un groupe
         Route::get('/admin/groups/{group}', [GroupController::class, 'show'])
-            ->name('admin.groups.show');    
+            ->name('admin.groups.show');
 
-        // Modifier un groupe
         Route::get('/admin/groups/{group}/edit', [GroupController::class, 'edit'])
             ->name('admin.groups.edit');
-            
-        // Enregistrer les modifications d'un groupe
+
         Route::put('/admin/groups/{group}', [GroupController::class, 'update'])
-            ->name('admin.groups.update');    
-        
-        // Supprimer un groupe
+            ->name('admin.groups.update');
+
         Route::delete('/admin/groups/{group}', [GroupController::class, 'destroy'])
-            ->name('admin.groups.destroy');    
+            ->name('admin.groups.destroy');
 
-        // Enregistrer un nouveau groupe
         Route::post('/admin/groups', [GroupController::class, 'store'])
-            ->name('admin.groups.store');    
-
+            ->name('admin.groups.store');
     });
+
 
     // Espace Professeur
     Route::middleware('role:professeur')->group(function () {
@@ -113,15 +111,30 @@ Route::middleware('auth')->group(function () {
         Route::get('/professor/dashboard', function () {
             return view('professor.dashboard');
         })->name('professor.dashboard');
+
+        // Afficher le QR Code d'une séance
+        Route::get('/professor/sessions/{session}/qrcode', [QrCodeController::class, 'show'])
+            ->name('professor.sessions.qrcode');
     });
+
 
     // Espace Étudiant
     Route::middleware('role:student')->group(function () {
 
-        Route::get('/student/dashboard', function () {
-            return view('student.dashboard');
-        })->name('student.dashboard');
+        Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])
+            ->name('student.dashboard');
+
+        // Scanner le QR Code et enregistrer la présence
+        Route::get('/attendance/scan/{token}', [AttendanceController::class, 'scan'])
+            ->name('attendance.scan');
+
+        // Résultat du pointage
+        Route::get('/student/attendance-result', function () {
+            return view('student.attendance-result');
+        })->name('student.attendance-result');
+
     });
+
 });
 
 // Routes Breeze

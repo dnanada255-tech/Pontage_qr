@@ -10,6 +10,12 @@ class Session extends Model
 {
 
     protected $table = 'seances';
+
+    protected $casts = [
+    'start_time' => 'datetime',
+    'end_time' => 'datetime',
+    ];
+    
     // La session appartient à une affectation groupe-module-professeur
     public function groupModule(): BelongsTo
     {
@@ -21,4 +27,11 @@ class Session extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+    protected $fillable = [
+    'group_module_id',
+    'qr_token',
+    'start_time',
+    'end_time',
+    ];
 }
