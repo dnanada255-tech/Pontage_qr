@@ -80,6 +80,20 @@
             color: #777;
             padding: 25px;
         }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #203F63;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #31577F;
+        }
     </style>
 </head>
 
@@ -124,6 +138,10 @@
                 </tbody>
             </table>
         </div>
+
+        <a href="{{ route('professor.dashboard') }}" class="back-btn">
+            ← Retour à l'espace professeur
+        </a>
 
     </div>
 

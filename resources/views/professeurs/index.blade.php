@@ -29,7 +29,8 @@
         }
 
         .btn-ajouter,
-        .btn-modifier {
+        .btn-modifier,
+        .btn-retour {
             background: #203F63;
         }
 
@@ -47,6 +48,10 @@
 
         .btn:hover {
             opacity: 0.85;
+        }
+
+        .navigation {
+            margin-bottom: 20px;
         }
 
         .success {
@@ -114,6 +119,16 @@
 <body>
 
     <h1>Gestion des professeurs</h1>
+
+    <div class="navigation">
+        <a href="javascript:history.back()" class="btn btn-retour">
+            ← Retour à la page précédente
+        </a>
+
+        <a href="{{ route('admin.dashboard') }}" class="btn btn-retour">
+            ← Retour à l'espace Administrateur
+        </a>
+    </div>
 
     @if(session('success'))
         <div class="success">

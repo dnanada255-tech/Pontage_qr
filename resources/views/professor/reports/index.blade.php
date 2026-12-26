@@ -55,11 +55,11 @@
 
         .btn {
             display: inline-block;
-            padding: 10px 15px;
+            padding: 10px 16px;
             color: white;
             text-decoration: none;
             border: none;
-            border-radius: 5px;
+            border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
             margin: 4px;
@@ -204,7 +204,7 @@
     <br>
 
     <a href="{{ route('professor.dashboard') }}" class="btn btn-primary back">
-        Retour au tableau de bord
+        ← Retour à l'espace professeur
     </a>
 
 </body>

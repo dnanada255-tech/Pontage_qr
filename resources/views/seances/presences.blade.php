@@ -72,6 +72,7 @@
             text-decoration: none;
             border-radius: 6px;
             margin-top: 20px;
+            margin-right: 10px;
         }
 
         .btn:hover {
@@ -111,12 +112,9 @@
         </thead>
 
         <tbody>
-
             @forelse($presences as $presence)
-
                 <tr>
                     <td>{{ $presence->etudiant }}</td>
-
                     <td>{{ $presence->email }}</td>
 
                     <td>
@@ -127,26 +125,24 @@
                         @endif
                     </td>
 
-                    <td>
-                        {{ $presence->marked_at ?? '-' }}
-                    </td>
+                    <td>{{ $presence->marked_at ?? '-' }}</td>
                 </tr>
-
             @empty
-
                 <tr>
                     <td colspan="4" class="empty">
                         Aucun étudiant enregistré pour cette séance.
                     </td>
                 </tr>
-
             @endforelse
-
         </tbody>
     </table>
 
     <a href="{{ route('seances.index') }}" class="btn">
         Retour aux séances
+    </a>
+
+    <a href="{{ route('professor.dashboard') }}" class="btn">
+        ← Retour à l'espace professeur
     </a>
 
 </div>

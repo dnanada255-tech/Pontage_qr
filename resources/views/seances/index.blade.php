@@ -135,6 +135,10 @@
         + Nouvelle séance
     </a>
 
+    <a href="{{ route('professor.dashboard') }}" class="btn">
+        ← Retour à l'espace professeur
+    </a>
+
     @if(session('success'))
         <div class="success">
             {{ session('success') }}
@@ -172,7 +176,6 @@
             @forelse($seances as $seance)
 
                 <tr>
-
                     <td>
                         {{ $seance->affectation->groupe->name ?? 'Non défini' }}
                     </td>
