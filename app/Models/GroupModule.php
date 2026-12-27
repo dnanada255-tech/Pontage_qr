@@ -8,18 +8,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class GroupModule extends Model
 {
-
     protected $table = 'group_module';
+
     // L'affectation appartient à un groupe
     public function group(): BelongsTo
     {
-        return $this->belongsTo(Group::class);
+        return $this->belongsTo(Group::class, 'group_id');
     }
 
     // L'affectation appartient à un module
     public function module(): BelongsTo
     {
-        return $this->belongsTo(Module::class);
+        return $this->belongsTo(Module::class, 'module_id');
     }
 
     // L'affectation appartient à un professeur
@@ -28,9 +28,9 @@ class GroupModule extends Model
         return $this->belongsTo(User::class, 'professor_id');
     }
 
-    // Une affectation peut avoir plusieurs sessions
+    // Une affectation possède plusieurs séances
     public function sessions(): HasMany
     {
-        return $this->hasMany(Session::class);
+        return $this->hasMany(Seance::class, 'group_module_id');
     }
 }

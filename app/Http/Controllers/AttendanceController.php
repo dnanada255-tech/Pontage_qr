@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Session;
+use App\Models\Seance;
 use App\Models\Attendance;
 
 class AttendanceController extends Controller
@@ -10,13 +10,20 @@ class AttendanceController extends Controller
     public function scan($token)
     {
         // Rechercher la séance
-        $session = Session::where('qr_token', $token)->firstOrFail();
+        $session = Seance::where('qr_token', $token)
+            ->with('affectation')
+            ->firstOrFail();
 
         // Étudiant connecté
         $student = auth()->user();
 
-        // Vérifier le groupe
-        if ($student->group_id != $session->groupModule->group_id) {
+        // Vérifier que la séance possède une affectation
+        if (!$session->affectation) {
+            abort(404);
+        }
+
+        // Vérifier le groupe de l'étudiant
+        if ($student->group_id != $session->affectation->group_id) {
             return redirect()->route('student.attendance-result')
                 ->with('error', 'Vous n’appartenez pas à ce groupe.');
         }
@@ -26,9 +33,8 @@ class AttendanceController extends Controller
 
         if (
             !$session->start_time ||
-            !$session->end_time ||
-            $now->lt($session->start_time) ||
-            $now->gt($session->end_time)
+            $session->end_time !== null ||
+            $now->lt($session->start_time)
         ) {
             return redirect()->route('student.attendance-result')
                 ->with('error', 'Cette séance n’est pas active actuellement.');
