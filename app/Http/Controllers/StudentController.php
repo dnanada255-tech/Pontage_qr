@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Models\Group;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class StudentController extends Controller
 {
@@ -39,7 +40,7 @@ class StudentController extends Controller
         User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => $request->password,
+            'password' => Hash::make($request->password),
             'role' => 'student',
             'is_active' => true,
             'group_id' => $request->group_id,
@@ -76,7 +77,7 @@ class StudentController extends Controller
         $student->group_id = $request->group_id;
 
         if ($request->filled('password')) {
-            $student->password = $request->password;
+            $student->password = Hash::make($request->password);
         }
 
         $student->save();

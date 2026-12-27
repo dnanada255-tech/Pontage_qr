@@ -3,117 +3,311 @@
 
 @section('content')
 
-<div class="container" style="padding: 30px;">
+<style>
+    .student-page {
+        background: #f4f5f8;
+        min-height: calc(100vh - 70px);
+        padding: 45px 20px;
+    }
 
-    <h2 style="color: #59418c; margin-bottom: 8px;">
-        Espace étudiant
-    </h2>
+    .student-container {
+        max-width: 1250px;
+        margin: auto;
+    }
 
-    <p style="color: #777; margin-bottom: 25px;">
-        Bienvenue, {{ $student->name }}
-    </p>
-
-    <div style="
+    .student-header {
         display: flex;
+        justify-content: space-between;
+        align-items: center;
         flex-wrap: wrap;
-        gap: 18px;
-        align-items: stretch;
-    ">
+        gap: 15px;
+        margin-bottom: 30px;
+    }
 
-        <!-- Carte Groupe -->
-        <div style="background: white; padding: 20px; border-radius: 12px;
-                    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-                    border: 1px solid #eee; flex: 1; min-width: 180px;">
-            <h4 style="color: #59418c;">Mon groupe</h4>
-            <p style="font-size: 20px; font-weight: bold; margin: 10px 0;">
-                {{ $student->group->name ?? 'Non affecté' }}
-            </p>
-        </div>
+    .student-header h2 {
+        color: #59418c;
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
 
-        <!-- Carte Modules -->
-        <div style="background: white; padding: 20px; border-radius: 12px;
-                    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-                    border: 1px solid #eee; flex: 1; min-width: 180px;">
-            <h4 style="color: #59418c;">Mes modules</h4>
-            <p style="font-size: 20px; font-weight: bold; margin: 10px 0;">
-                {{ $groupModules->count() }}
-            </p>
-        </div>
+    .student-header p {
+        color: #777;
+        margin: 0;
+    }
 
-        <!-- Carte Présences -->
-        <div style="background: white; padding: 20px; border-radius: 12px;
-                    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-                    border: 1px solid #eee; flex: 1; min-width: 180px;">
-            <h4 style="color: #59418c;">Mes présences</h4>
-            <p style="font-size: 20px; font-weight: bold; margin: 10px 0;">
-                Consulter
-            </p>
-        </div>
+    .welcome-box {
+        background: white;
+        padding: 13px 20px;
+        border-radius: 10px;
+        color: #59418c;
+        border: 1px solid #eee;
+    }
 
-        <!-- Carte Absences -->
-        <div style="background: white; padding: 20px; border-radius: 12px;
-                    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-                    border: 1px solid #eee; flex: 1; min-width: 180px;">
-            <h4 style="color: #59418c;">Mes absences</h4>
-            <p style="font-size: 20px; font-weight: bold; margin: 10px 0;">
-                Consulter
-            </p>
-        </div>
+    .student-cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
 
-    </div>
+    .student-card {
+        display: block;
+        background: white;
+        padding: 25px 22px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        text-decoration: none !important;
+        color: inherit !important;
+        transition: 0.2s ease;
+        min-height: 145px;
+    }
 
-    <!-- Liste des modules -->
-    <h3 style="color: #59418c; margin-top: 35px; margin-bottom: 18px;">
-        Détails de mes modules
-    </h3>
+    .student-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(89,65,140,0.13);
+        border-color: #59418c;
+    }
 
-    <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+    .card-icon {
+        width: 42px;
+        height: 42px;
+        background: #f1ecf8;
+        color: #59418c;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        margin-bottom: 15px;
+    }
 
-        @forelse($groupModules as $groupModule)
+    .student-card h4 {
+        color: #59418c;
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
 
-            <div style="
-                background: white;
-                border: 1px solid #eee;
-                border-radius: 12px;
-                padding: 18px;
-                min-width: 200px;
-                flex: 1;
-                box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            ">
-                <h4 style="color: #59418c;">
-                    {{ $groupModule->module->name ?? 'Module' }}
-                </h4>
+    .student-card p {
+        color: #555;
+        font-size: 21px;
+        font-weight: 700;
+        margin: 0;
+    }
 
-                <p style="color: #777; margin-top: 10px;">
-                    Professeur :
-                    {{ $groupModule->professeur->name ?? 'Non affecté' }}
-                </p>
+    .section-title {
+        color: #59418c;
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .modules-box {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #eee;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        overflow: hidden;
+    }
+
+    .modules-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .modules-table thead {
+        background: #f8f9fc;
+    }
+
+    .modules-table th {
+        color: #59418c;
+        font-weight: 600;
+        padding: 17px 22px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    .modules-table td {
+        padding: 17px 22px;
+        color: #555;
+        border-bottom: 1px solid #eee;
+    }
+
+    .modules-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .modules-table tbody tr:hover {
+        background: #faf9fc;
+    }
+
+    .module-name {
+        color: #59418c;
+        font-weight: 600;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 30px;
+        color: #888;
+    }
+
+    .student-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 30px;
+    }
+
+    .logout-button {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 11px 23px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .logout-button:hover {
+        background: #bb2d3b;
+    }
+
+    @media (max-width: 900px) {
+        .student-cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 550px) {
+        .student-page {
+            padding: 25px 12px;
+        }
+
+        .student-header h2 {
+            font-size: 25px;
+        }
+
+        .student-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .modules-box {
+            overflow-x: auto;
+        }
+
+        .modules-table {
+            min-width: 500px;
+        }
+    }
+</style>
+
+<div class="student-page">
+
+    <div class="student-container">
+
+        <!-- En-tête -->
+        <div class="student-header">
+
+            <div>
+                <h2>Espace étudiant</h2>
+                <p>Consultez vos informations et suivez votre activité académique.</p>
             </div>
 
-        @empty
+            <div class="welcome-box">
+                Bienvenue, <strong>{{ $student->name }}</strong>
+            </div>
 
-            <p style="color: #888;">
-                Aucun module disponible pour le moment.
-            </p>
+        </div>
 
-        @endforelse
+        <!-- Cards -->
+        <div class="student-cards">
+
+            <a href="{{ route('student.group') }}" class="student-card">
+                <div class="card-icon">👥</div>
+                <h4>Mon groupe</h4>
+                <p>{{ $student->group->name ?? 'Non affecté' }}</p>
+            </a>
+
+            <a href="{{ route('student.modules') }}" class="student-card">
+                <div class="card-icon">📚</div>
+                <h4>Mes modules</h4>
+                <p>{{ $groupModules->count() }}</p>
+            </a>
+
+            <a href="{{ route('student.presences') }}" class="student-card">
+                <div class="card-icon">✓</div>
+                <h4>Mes présences</h4>
+                <p>Consulter</p>
+            </a>
+
+            <a href="{{ route('student.absences') }}" class="student-card">
+                <div class="card-icon">✕</div>
+                <h4>Mes absences</h4>
+                <p>Consulter</p>
+            </a>
+
+        </div>
+
+        <!-- Liste des modules -->
+        <h3 class="section-title">Détails de mes modules</h3>
+
+        <div class="modules-box">
+
+            <table class="modules-table">
+
+                <thead>
+                    <tr>
+                        <th>Module</th>
+                        <th>Professeur</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @forelse($groupModules as $groupModule)
+
+                        <tr>
+                            <td class="module-name">
+                                {{ $groupModule->module->name ?? 'Module inconnu' }}
+                            </td>
+
+                            <td>
+                                {{ $groupModule->professeur->name ?? 'Non affecté' }}
+                            </td>
+                        </tr>
+
+                    @empty
+
+                        <tr>
+                            <td colspan="2" class="empty-message">
+                                Aucun module disponible pour le moment.
+                            </td>
+                        </tr>
+
+                    @endforelse
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Déconnexion -->
+        <div class="student-footer">
+
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+
+                <button type="submit" class="logout-button">
+                    Déconnexion
+                </button>
+            </form>
+
+        </div>
 
     </div>
-
-    <!-- Déconnexion -->
-    <form method="POST" action="{{ route('logout') }}" style="margin-top: 30px;">
-        @csrf
-        <button type="submit" style="
-            background: #59418c;
-            color: white;
-            border: none;
-            padding: 10px 22px;
-            border-radius: 8px;
-            cursor: pointer;
-        ">
-            Déconnexion
-        </button>
-    </form>
 
 </div>
 

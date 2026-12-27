@@ -51,7 +51,7 @@ class QrCodeController extends Controller
         }
 
         // URL de pointage
-        $url = route('attendance.scan', $session->qr_token);
+        $url = url('/attendance/scan/' . $session->qr_token);
 
         // Générer le QR Code
         $qrCode = \QrCode::size(300)->generate($url);

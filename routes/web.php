@@ -92,7 +92,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return match (auth()->user()->role) {
             'admin' => redirect()->route('admin.dashboard'),
-            'professeur' => redirect()->route('professor.dashboard'),
+            'professor' => redirect()->route('professor.dashboard'),
             'student' => redirect()->route('student.dashboard'),
             default => abort(403),
         };
@@ -180,7 +180,7 @@ Route::middleware('auth')->group(function () {
     });
 
     // Espace professeur
-    Route::middleware('role:professeur')->group(function () {
+    Route::middleware('role:professor')->group(function () {
 
         Route::get('/professor/dashboard', function () {
             return view('professor.dashboard');
@@ -207,13 +207,31 @@ Route::middleware('auth')->group(function () {
             ->name('professor.sessions.qrcode');
     });
 
+   
     // Espace étudiant
     Route::middleware('role:student')->group(function () {
 
+        // Dashboard
         Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])
             ->name('student.dashboard');
 
-        // Scanner le QR Code et enregistrer la présence
+        // Mon groupe
+        Route::get('/student/group', [StudentDashboardController::class, 'group'])
+            ->name('student.group');
+
+        // Mes modules
+        Route::get('/student/modules', [StudentDashboardController::class, 'modules'])
+            ->name('student.modules');
+
+        // Mes présences
+        Route::get('/student/presences', [StudentDashboardController::class, 'presences'])
+            ->name('student.presences');
+
+        // Mes absences
+        Route::get('/student/absences', [StudentDashboardController::class, 'absences'])
+            ->name('student.absences');
+
+        // Scanner le QR Code
         Route::get('/attendance/scan/{token}', [AttendanceController::class, 'scan'])
             ->name('attendance.scan');
 
