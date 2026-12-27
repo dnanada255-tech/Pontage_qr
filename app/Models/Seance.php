@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Seance extends Model
 {
@@ -24,11 +25,18 @@ class Seance extends Model
         ];
     }
 
+    // Une séance appartient à une affectation
     public function affectation(): BelongsTo
     {
         return $this->belongsTo(
             GroupModule::class,
             'group_module_id'
         );
+    }
+
+    // Une séance possède plusieurs présences
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class, 'session_id');
     }
 }

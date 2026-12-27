@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -91,6 +92,13 @@
             color: #203F63;
         }
 
+        .actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
         button {
             border: none;
             padding: 9px 13px;
@@ -106,16 +114,15 @@
 
         .presence-btn {
             display: inline-block;
-            margin-top: 8px;
             padding: 9px 12px;
-            background: #64748B;
+            background: #059669;
             color: white;
             text-decoration: none;
             border-radius: 5px;
         }
 
         .presence-btn:hover {
-            background: #475569;
+            background: #047857;
         }
 
         .empty {
@@ -167,7 +174,7 @@
                 <th>Date de début</th>
                 <th>Date de fin</th>
                 <th>État</th>
-                <th>Action</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -177,7 +184,7 @@
 
                 <tr>
                     <td>
-                        {{ $seance->affectation->groupe->name ?? 'Non défini' }}
+                        {{ $seance->affectation->group->name ?? 'Non défini' }}
                     </td>
 
                     <td>
@@ -205,40 +212,42 @@
                     </td>
 
                     <td>
+                        <div class="actions">
 
-                        @if(!$seance->start_time)
+                            @if(!$seance->start_time)
 
-                            <form action="{{ route('seances.start', $seance->id) }}" method="POST">
-                                @csrf
-                                @method('PATCH')
+                                <form action="{{ route('seances.start', $seance->id) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
 
-                                <button type="submit">
-                                    Démarrer
-                                </button>
-                            </form>
+                                    <button type="submit">
+                                        Démarrer
+                                    </button>
+                                </form>
 
-                        @elseif(!$seance->end_time)
+                            @elseif(!$seance->end_time)
 
-                            <form action="{{ route('seances.close', $seance->id) }}" method="POST">
-                                @csrf
-                                @method('PATCH')
+                                <form action="{{ route('seances.close', $seance->id) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
 
-                                <button type="submit">
-                                    Terminer
-                                </button>
-                            </form>
+                                    <button type="submit">
+                                        Terminer
+                                    </button>
+                                </form>
 
-                        @else
+                                <a href="{{ route('professor.sessions.qrcode', $seance->id) }}"
+                                   class="presence-btn">
+                                    Afficher QR Code
+                                </a>
 
-                            <span class="finished">Séance terminée</span>
+                            @else
 
-                        @endif
+                                <span class="finished">Séance terminée</span>
 
-                        <a href="{{ route('seances.presences', $seance->id) }}"
-                           class="presence-btn">
-                            Voir les présences
-                        </a>
+                            @endif
 
+                        </div>
                     </td>
 
                 </tr>

@@ -14,7 +14,7 @@ class SeanceController extends Controller
     public function index()
     {
         $seances = Seance::with([
-            'affectation.groupe',
+            'affectation.group',
             'affectation.module'
         ])
         ->whereHas('affectation', function ($query) {
@@ -29,7 +29,7 @@ class SeanceController extends Controller
     // Afficher le formulaire de création
     public function create()
     {
-        $affectations = GroupModule::with(['groupe', 'module'])
+        $affectations = GroupModule::with(['group', 'module'])
             ->where('professor_id', auth()->id())
             ->get();
 
@@ -81,7 +81,10 @@ class SeanceController extends Controller
         $seance = $this->verifierSeance($id);
 
         if ($seance->start_time !== null) {
-            return back()->with('error', 'Cette séance a déjà commencé ou est terminée.');
+            return back()->with(
+                'error',
+                'Cette séance a déjà commencé ou est terminée.'
+            );
         }
 
         $seance->update([
@@ -111,7 +114,7 @@ class SeanceController extends Controller
         return back()->with('success', 'Séance terminée avec succès.');
     }
 
-    // Consulter les étudiants présents et absents
+    // Consulter les présences
     public function presences($id)
     {
         $seance = $this->verifierSeance($id);

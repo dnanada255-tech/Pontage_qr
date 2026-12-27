@@ -7,7 +7,6 @@ use App\Models\Module;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 
 class AffectationController extends Controller
 {
@@ -33,10 +32,12 @@ class AffectationController extends Controller
     public function create()
     {
         $groupes = Group::all();
+
         $modules = Module::all();
 
-        $professeurs = User::where('role', 'professeur')
-            ->where('is_active', true)
+        // Récupérer uniquement les professeurs actifs
+        $professeurs = User::where('role', 'professor')
+            ->where('is_active', 1)
             ->get();
 
         return view('affectations.create', compact(
@@ -51,20 +52,25 @@ class AffectationController extends Controller
     {
         $request->validate([
             'group_id' => 'required|exists:groups,id',
-            'module_id' => 'required|exists:modules,id',
-            'professor_id' => [
-                'required',
-                'exists:users,id',
-                function ($attribute, $value, $fail) {
-                    $professeur = User::find($value);
 
-                    if (!$professeur || $professeur->role !== 'professeur' || !$professeur->is_active) {
-                        $fail('Veuillez choisir un professeur actif.');
-                    }
-                },
-            ],
+            'module_id' => 'required|exists:modules,id',
+
+            'professor_id' => 'required|exists:users,id',
         ]);
 
+        // Vérifier que le professeur existe, possède le bon rôle et est actif
+        $professeur = User::where('id', $request->professor_id)
+            ->where('role', 'professor')
+            ->where('is_active', 1)
+            ->first();
+
+        if (!$professeur) {
+            return back()
+                ->withInput()
+                ->with('error', 'Veuillez choisir un professeur actif.');
+        }
+
+        // Vérifier si le module est déjà affecté à ce groupe
         $exists = DB::table('group_module')
             ->where('group_id', $request->group_id)
             ->where('module_id', $request->module_id)
@@ -76,10 +82,11 @@ class AffectationController extends Controller
                 ->with('error', 'Ce module est déjà affecté à ce groupe.');
         }
 
+        // Enregistrer l'affectation
         DB::table('group_module')->insert([
             'group_id' => $request->group_id,
             'module_id' => $request->module_id,
-            'professor_id' => $request->professor_id,
+            'professor_id' => $professeur->id,
             'created_at' => now(),
             'updated_at' => now(),
         ]);

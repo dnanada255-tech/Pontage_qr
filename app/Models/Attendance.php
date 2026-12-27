@@ -21,11 +21,13 @@ class Attendance extends Model
         ];
     }
 
+    // La présence appartient à une séance
     public function session(): BelongsTo
     {
-        return $this->belongsTo(Session::class, 'session_id');
+        return $this->belongsTo(Seance::class, 'session_id');
     }
 
+    // La présence appartient à un étudiant
     public function student(): BelongsTo
     {
         return $this->belongsTo(User::class, 'student_id');

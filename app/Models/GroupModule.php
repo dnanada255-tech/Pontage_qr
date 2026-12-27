@@ -16,7 +16,7 @@ class GroupModule extends Model
         return $this->belongsTo(Group::class, 'group_id');
     }
 
-    // Alias utilisé par SeanceController
+    // Alias utilisé dans certaines parties du projet
     public function groupe(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'group_id');
@@ -37,6 +37,6 @@ class GroupModule extends Model
     // Une affectation peut avoir plusieurs séances
     public function sessions(): HasMany
     {
-        return $this->hasMany(Session::class, 'group_module_id');
+        return $this->hasMany(Seance::class, 'group_module_id');
     }
 }

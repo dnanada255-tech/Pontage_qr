@@ -98,7 +98,7 @@
                 @foreach($affectations as $affectation)
                     <option value="{{ $affectation->id }}"
                         {{ old('group_module_id') == $affectation->id ? 'selected' : '' }}>
-                        {{ $affectation->groupe->name }} - {{ $affectation->module->name }}
+                        {{ $affectation->group->name }} - {{ $affectation->module->name }}
                     </option>
                 @endforeach
             </select>
