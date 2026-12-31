@@ -7,14 +7,34 @@
     <style>
         body {
             font-family: DejaVu Sans, sans-serif;
-            font-size: 11px;
-            color: #333;
+            font-size: 10px;
+            color: #333333;
+            margin: 25px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #59418C;
+            padding-bottom: 15px;
         }
 
         h2 {
-            text-align: center;
-            color: #831843;
-            margin-bottom: 20px;
+            color: #59418C;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777777;
+            font-size: 10px;
+        }
+
+        .date {
+            text-align: right;
+            margin-bottom: 15px;
+            color: #555555;
+            font-size: 9px;
         }
 
         table {
@@ -23,40 +43,55 @@
         }
 
         th, td {
-            border: 1px solid #ccc;
-            padding: 7px;
+            border: 1px solid #DCD6E8;
+            padding: 8px 5px;
             text-align: center;
+            vertical-align: middle;
         }
 
         th {
-            background-color: #831843;
+            background-color: #59418C;
             color: white;
+            font-size: 9px;
         }
 
         tr:nth-child(even) {
-            background-color: #FCE7F3;
+            background-color: #F0ECF7;
         }
 
         .present {
-            color: green;
+            color: #287A58;
             font-weight: bold;
         }
 
         .absent {
-            color: red;
+            color: #C0392B;
             font-weight: bold;
         }
 
-        .date {
-            text-align: right;
-            margin-bottom: 10px;
+        .empty {
+            text-align: center;
+            padding: 15px;
+            color: #777777;
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #888888;
+            font-size: 8px;
         }
     </style>
 </head>
 
 <body>
 
-    <h2>Liste des présences des étudiants</h2>
+    <div class="header">
+        <h2>Liste des présences des étudiants</h2>
+        <p class="subtitle">
+            Application de gestion des présences par QR Code
+        </p>
+    </div>
 
     <p class="date">
         Date d'édition : {{ date('d/m/Y H:i') }}
@@ -113,11 +148,17 @@
 
             @empty
                 <tr>
-                    <td colspan="7">Aucune séance disponible.</td>
+                    <td colspan="7" class="empty">
+                        Aucune séance disponible.
+                    </td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
+    <div class="footer">
+        Document généré automatiquement par l'application de gestion des présences.
+    </div>
 
 </body>
 </html>
