@@ -50,9 +50,6 @@ class QrCodeController extends Controller
             $session->save();
         }
 
-        // URL de pointage accessible depuis le téléphone
-        $url = 'http://192.168.0.198:8000/attendance/scan/' . $session->qr_token;
-
         // Générer le QR Code
         $qrCode = \QrCode::size(300)->generate($url);
 
