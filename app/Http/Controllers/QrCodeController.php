@@ -50,6 +50,14 @@ class QrCodeController extends Controller
             $session->save();
         }
 
+        // Générer l'URL du QR Code
+        request()->getSchemeAndHttpHost() .
+        route(
+            'attendance.scan',
+            ['token' => $session->qr_token],
+            false
+        );
+        
         // Générer le QR Code
         $qrCode = \QrCode::size(300)->generate($url);
 
