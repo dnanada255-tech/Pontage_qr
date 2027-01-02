@@ -51,7 +51,7 @@ class QrCodeController extends Controller
         }
 
         // Générer le QR Code
-        $url = request()->getSchemeAndHttpHost() . route(
+        $url = rtrim(config('app.url'), '/') . route(
             'attendance.scan',
             ['token' => $session->qr_token],
             false
